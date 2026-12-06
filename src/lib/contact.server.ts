@@ -18,7 +18,7 @@ export const submitContactForm = createServerFn({ method: "POST" })
     }
 
     // 1. Insert into Supabase using standard client (compatible with RLS insert policies).
-    const { data: insertedData, error: dbError } = await supabase
+    const { error: dbError } = await supabase
       .from("contact_messages")
       .insert({
         name,
@@ -26,8 +26,8 @@ export const submitContactForm = createServerFn({ method: "POST" })
         subject: subject || null,
         budget: budget || null,
         message,
-      })
-      .select();
+      });
+      
 
     if (dbError) {
       console.error("Database insert error:", dbError);
