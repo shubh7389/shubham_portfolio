@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import {
   Download, Mail, Phone, MapPin, Linkedin, ArrowRight, ArrowUp,
-  Database, Server, Cloud, Search, BarChart3, PenTool, Rocket, Moon, Sun,
+  Database, Server, Cloud, Search, BarChart3, PenTool, Code2, Rocket, Moon, Sun,
   Menu, X, Trophy, Award, Sparkles, Send, GraduationCap, Briefcase,
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
@@ -36,12 +36,13 @@ function Section({ id, children, className = "" }: { id: string; children: React
   );
 }
 
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   return (
     <motion.div
       ref={ref}
+      className={className}
       variants={fadeUp}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
@@ -308,6 +309,7 @@ function WorkProcess() {
     { icon: Search, title: "Research", desc: "Requirement analysis and data flow understanding to ground every decision." },
     { icon: BarChart3, title: "Analyze", desc: "Query optimization and performance tuning across the data layer." },
     { icon: PenTool, title: "Design", desc: "Database schema design and API architecture built for scale." },
+    { icon: Code2, title: "Development", desc: "PL/SQL packages, procedures and REST APIs built, tested and version-controlled." },
     { icon: Rocket, title: "Deploy", desc: "Production deployment with monitoring, alerting and maintenance." },
   ];
   return (
@@ -326,7 +328,7 @@ function WorkProcess() {
         </Reveal>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {steps.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08}>
+            <Reveal key={s.title} delay={i * 0.08} className={i === steps.length - 1 && steps.length % 2 === 1 ? "sm:col-span-2" : undefined}>
               <div className="group rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary transition group-hover:scale-110">
                   <s.icon className="h-6 w-6" />
@@ -536,9 +538,9 @@ function Skills() {
 
 const projects = [
   {
-    title: "Automotive Data Processing & Reporting System",
-    desc: "Reporting automation pipeline with Linux log monitoring for a high-volume automotive client.",
-    tags: ["PL/SQL", "PostgreSQL", "Reporting", "Linux"],
+    title: "Commercial Vehicle Customer & Dealer Management Platform (CVC)",
+    desc: "Enterprise automotive platform for dealer data management, vehicle care programs and reporting. Built PL/SQL packages, Python + REST API data ingestion, dealer enrollment validation, quarterly performance tracking with Green / Yellow / Red status rules, dashboard snapshots and materialized views.",
+    tags: ["Oracle PL/SQL", "Python", "REST APIs", "Oracle Autonomous DB", "Materialized Views", "Liquibase", "JAMS"],
     icon: Database,
   },
   {
@@ -717,7 +719,7 @@ function Contact() {
   };
   const cards = [
     { icon: Phone, label: "Phone", value: "7389669746", href: "tel:7389669746" },
-    { icon: Mail, label: "Email", value: "ravi505tiwari@gmail.com", href: "mailto:ravi505tiwari@gmail.com" },
+    { icon: Mail, label: "Email", value: "shubham.gandhare0779@gmail.com", href: "mailto:shubham.gandhare0779@gmail.com" },
     { icon: MapPin, label: "Location", value: "Indore, India" },
     { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/shubham-gandhare-4135b220a", href: "https://linkedin.com/in/shubham-gandhare-4135b220a" },
   ];
