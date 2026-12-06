@@ -538,27 +538,27 @@ function Skills() {
 
 const projects = [
   {
-    title: "Commercial Vehicle Customer & Dealer Management Platform (CVC)",
-    desc: "Enterprise automotive platform for dealer data management, vehicle care programs and reporting. Built PL/SQL packages, Python + REST API data ingestion, dealer enrollment validation, quarterly performance tracking with Green / Yellow / Red status rules, dashboard snapshots and materialized views.",
+    title: "Commercial Vehicle Centre (CVC)",
+    desc: "Enterprise Commercial Vehicle platform for dealer data management, vehicle care programs, customer engagement, dealer enrollment, data integration and business reporting. Developed Oracle PL/SQL packages, procedures and complex queries, built Python + REST API data ingestion for external dealer and enrollment data, and implemented dealer enrollment validation, quarterly performance tracking and dealer status rules. Maintained materialized views for reporting, Liquibase-based deployments and JAMS-scheduled jobs with production support.",
     tags: ["Oracle PL/SQL", "Python", "REST APIs", "Oracle Autonomous DB", "Materialized Views", "Liquibase", "JAMS"],
     icon: Database,
   },
   {
     title: "Payment Application",
-    desc: "Backend transaction processing and database management for a secure payments platform.",
-    tags: ["PL/SQL", "Backend", "Database"],
+    desc: "Backend and database development for a payment application focused on reliable, consistent transaction processing. Wrote PL/SQL procedures and functions for transaction handling and validation, designed tables and constraints to protect data integrity, and tuned queries for faster transaction lookups and reporting. Supported API integration and resolved production data issues.",
+    tags: ["PL/SQL", "PostgreSQL", "Java Spring Boot", "REST APIs"],
     icon: Server,
   },
   {
     title: "Contract & Ticket Management System",
-    desc: "Full-stack contract & ticket workflow deployed on AWS EC2 with a React frontend.",
-    tags: ["PostgreSQL", "Node.js", "React", "AWS EC2"],
+    desc: "Web application for managing contracts and support tickets end to end. Designed and managed the PostgreSQL database, built backend services in Node.js and contributed to the React frontend. Handled full-cycle deployment and maintenance on AWS EC2 and Azure across development, staging and production environments, ensuring smooth integration and system reliability.",
+    tags: ["PostgreSQL", "Node.js", "React", "AWS EC2", "Azure"],
     icon: Cloud,
   },
   {
     title: "Jasper Reports Integration",
-    desc: "Real-time PDF / Excel report generation backed by PL/SQL automation.",
-    tags: ["Jasper", "PL/SQL", "Automation"],
+    desc: "Automated business reporting by integrating Jasper Reports with Oracle and PostgreSQL databases. Designed dynamic PL/SQL reporting procedures that feed real-time PDF and Excel reports, replacing manual report preparation. Optimized the underlying queries for large datasets and worked with the application team to expose reports through the backend.",
+    tags: ["Jasper Reports", "PL/SQL", "PostgreSQL", "Automation"],
     icon: BarChart3,
   },
 ];
@@ -627,7 +627,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 
 function Achievements() {
   const items = [
-    { icon: Trophy, title: "Employee of the Quarter", desc: "Recognized for outstanding contribution to enterprise database delivery." },
+    { icon: Trophy, title: "Employee of the Quarter", desc: "Awarded at VKTechno Solutions for outstanding contribution to enterprise database delivery." },
     { icon: Award, title: "Bengaluru Tech Summit 2023", desc: "Selected participant — engaged with leading industry technologists." },
     { icon: Sparkles, title: "Database Optimization Wins", desc: "Drove measurable performance gains across production PL/SQL workloads." },
   ];
